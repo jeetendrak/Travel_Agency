@@ -9,6 +9,9 @@ import AccordionItem from "@/components/ui/accordion-item";
 import TiltCard from "@/components/ui/tilt-card";
 import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
+// Replace this URL whenever you want to change the ORRAVELLE introduction video.
+const INTRO_VIDEO_URL = "https://www.youtube-nocookie.com/embed/aGqyeJcCJI0?autoplay=1&rel=0";
+
 const ACCORDION_ITEMS = [
   {
     title: "Consultation & Trip Planning",
@@ -66,6 +69,7 @@ export default function LetsDrive() {
   };
 
   const handleStartConsultation = () => {
+    setModalOpen(false);
     openBookingEnquiry({ message: "I would like to schedule a travel consultation." });
   };
 
@@ -120,7 +124,7 @@ export default function LetsDrive() {
 
               <button
                 onClick={handlePlayVideo}
-                aria-label="Play video"
+                aria-label="Play ORRAVELLE introduction video"
                 className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 transition-transform hover:scale-110 md:right-5 md:top-5 md:h-12 md:w-12"
               >
                 <span className="absolute inset-0 animate-ping rounded-full bg-white/60 [animation-duration:2s]" />
@@ -175,44 +179,49 @@ export default function LetsDrive() {
         </div>
       </div>
 
-      {/* Video Modal */}
+      {/* YouTube introduction video modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 md:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/85 p-3 backdrop-blur-sm md:p-6"
           onClick={() => setModalOpen(false)}
+          role="presentation"
         >
           <div
-            className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-2xl bg-black md:rounded-3xl"
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl md:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="ORRAVELLE introduction video"
           >
             <button
+              type="button"
               onClick={() => setModalOpen(false)}
-              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90"
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-2xl leading-none text-black shadow-lg transition-transform hover:scale-105"
               aria-label="Close video"
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 2L12 12M2 12L12 2"
-                  stroke="#0B0F0D"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              ×
             </button>
-            <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent-green">
-                <svg width="24" height="24" viewBox="0 0 16 16" fill="none">
-                  <path d="M5 3L13 8L5 13V3Z" fill="#0B0F0D" />
-                </svg>
-              </div>
-              <p className="text-center text-sm text-white/80">
-                Want to see what your next journey could look like?
-                <br />
-                <span className="text-accent-green">Talk to our travel team and start planning.</span>
+
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                key={INTRO_VIDEO_URL}
+                src={INTRO_VIDEO_URL}
+                title="ORRAVELLE — Your World. Beautifully Curated."
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+
+            <div className="flex flex-col items-center justify-center gap-3 bg-black px-5 py-5 text-center sm:flex-row sm:justify-between sm:px-7">
+              <p className="text-sm text-white/80">
+                Ready to plan a journey of your own?
               </p>
               <button
-                onClick={() => { setModalOpen(false); handleStartConsultation(); }}
-                className="rounded-full bg-accent-green px-6 py-3 text-sm font-semibold text-text-primary"
+                type="button"
+                onClick={handleStartConsultation}
+                className="shrink-0 rounded-full bg-accent-green px-6 py-3 text-sm font-semibold text-text-primary transition-transform hover:scale-105"
               >
                 Plan my journey
               </button>

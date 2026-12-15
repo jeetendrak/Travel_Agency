@@ -7,7 +7,7 @@ import Reveal from "@/components/ui/reveal";
 import MagneticButton from "@/components/ui/magnetic-button";
 import AccordionItem from "@/components/ui/accordion-item";
 import TiltCard from "@/components/ui/tilt-card";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const ACCORDION_ITEMS = [
   {
@@ -33,7 +33,6 @@ export default function LetsDrive() {
   const imageCardRef = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState(2);
   const [modalOpen, setModalOpen] = useState(false);
-  const { showToast } = useToast();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -59,7 +58,7 @@ export default function LetsDrive() {
   }, []);
 
   const handleSeeProperties = () => {
-    showToast("Loading all available properties…", "info", "🏡");
+    openBookingEnquiry({ message: "Please share available accommodation options for my trip." });
   };
 
   const handlePlayVideo = () => {
@@ -67,7 +66,7 @@ export default function LetsDrive() {
   };
 
   const handleStartConsultation = () => {
-    showToast("Booking your free consultation — we'll be in touch!", "success", "📅");
+    openBookingEnquiry({ message: "I would like to schedule a travel consultation." });
   };
 
   return (
@@ -206,11 +205,17 @@ export default function LetsDrive() {
                   <path d="M5 3L13 8L5 13V3Z" fill="#0B0F0D" />
                 </svg>
               </div>
-              <p className="text-center text-sm text-white/70">
-                Travel experience video coming soon.
+              <p className="text-center text-sm text-white/80">
+                Want to see what your next journey could look like?
                 <br />
-                <span className="text-accent-green">Stay tuned for an amazing journey!</span>
+                <span className="text-accent-green">Talk to our travel team and start planning.</span>
               </p>
+              <button
+                onClick={() => { setModalOpen(false); handleStartConsultation(); }}
+                className="rounded-full bg-accent-green px-6 py-3 text-sm font-semibold text-text-primary"
+              >
+                Plan my journey
+              </button>
             </div>
           </div>
         </div>

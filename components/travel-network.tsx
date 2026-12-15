@@ -23,27 +23,27 @@ export default function TravelNetwork() {
         lineColor="#B6FF3C"
         dots={[
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 13.7563, lng: 100.5018, label: "Thailand", labelDir: "s" },
           },
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 35.6762, lng: 139.6503, label: "Tokyo", labelDir: "n" },
           },
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 41.8781, lng: -87.6298, label: "Chicago", labelDir: "n" },
           },
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 21.4272, lng: 92.0058, label: "Cox's Bazar", labelDir: "e" },
           },
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 36.3932, lng: 25.4615, label: "Santorini", labelDir: "s" },
           },
           {
-            start: { lat: 23.8103, lng: 90.4125, label: "Dhaka", labelDir: "w" },
+            start: { lat: 18.5204, lng: 73.8567, label: "India", labelDir: "w" },
             end: { lat: 42.6507, lng: 18.0944, label: "Dubrovnik", labelDir: "n" },
           },
         ]}

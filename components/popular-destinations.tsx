@@ -5,35 +5,27 @@ import Image from "next/image";
 import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import TiltCard from "@/components/ui/tilt-card";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const DESTINATIONS = [
   {
-    from: "Dhaka",
+    from: "India",
     to: "Thailand",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
     image: "/travel-images/918a169bbf090069562831cff42108b1.jpg",
   },
   {
-    from: "Dhaka",
+    from: "India",
     to: "Tokyo",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
     image: "/travel-images/b55e27b99cc7b9ac2a9880e6087c8dc7.jpg",
   },
   {
-    from: "Dhaka",
+    from: "India",
     to: "Chicago",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
     image: "/travel-images/b917fdc63744ad30426969f6d5402ce8.jpg",
   },
   {
-    from: "Dhaka",
+    from: "India",
     to: "Cox's bazar",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
     image: "/travel-images/bbd7a6fd1334471c8a774dcd5c4cf27b.jpg",
   },
 ];
@@ -42,7 +34,6 @@ export default function PopularDestinations() {
   const railRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const imagesRef = useRef<(HTMLDivElement | null)[]>([]);
-  const { showToast } = useToast();
 
   const scrollBy = (dir: number) => {
     const el = railRef.current;
@@ -96,7 +87,7 @@ export default function PopularDestinations() {
   }, []);
 
   const handleDestinationClick = (dest: (typeof DESTINATIONS)[0]) => {
-    showToast(`Exploring ${dest.from} → ${dest.to} from ${dest.price}`, "info", "✈️");
+    openBookingEnquiry({ destination: dest.to, message: `I am interested in a trip from India to ${dest.to}. Please share itinerary options and a quotation.` });
   };
 
   return (
@@ -183,8 +174,7 @@ export default function PopularDestinations() {
               </svg>
               <span>{dest.to}</span>
             </div>
-            <p className="mt-1 text-xs text-text-muted md:text-sm">{dest.date}</p>
-            <p className="mt-1 text-xs font-medium md:text-sm">From {dest.price}</p>
+            <p className="mt-1 text-xs text-text-muted md:text-sm">Enquire for a personalised itinerary</p>
           </div>
         ))}
       </div>

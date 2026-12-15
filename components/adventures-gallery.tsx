@@ -6,7 +6,7 @@ import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import MagneticButton from "@/components/ui/magnetic-button";
 import TiltCard from "@/components/ui/tilt-card";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const BLOG_CARDS = [
   {
@@ -43,7 +43,6 @@ const FEATURED = {
 
 export default function AdventuresGallery() {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const { showToast } = useToast();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -71,15 +70,15 @@ export default function AdventuresGallery() {
   }, []);
 
   const handleBlogCard = (title: string) => {
-    showToast(`Opening article: "${title}"`, "info", "📖");
+    openBookingEnquiry({ message: `I read the ORRAVELLE travel inspiration topic “${title}” and would like help planning a similar journey.` });
   };
 
   const handleAllBlogs = () => {
-    showToast("Loading all travel blogs…", "info", "📚");
+    document.getElementById("adventures")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleStartTrip = () => {
-    showToast("Planning your trip — a consultant will reach out soon!", "success", "✈️");
+    openBookingEnquiry({ message: "I would like help planning my next trip." });
   };
 
   return (

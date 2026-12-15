@@ -6,7 +6,7 @@ import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import TiltCard from "@/components/ui/tilt-card";
 import MagneticButton from "@/components/ui/magnetic-button";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const SPOTS = [
   {
@@ -77,7 +77,6 @@ function ArrowButton({ tone }: { tone: "dark" | "light" }) {
 }
 
 export default function PopularSpots() {
-  const { showToast } = useToast();
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -107,11 +106,11 @@ export default function PopularSpots() {
   }, []);
 
   const handleBookTrip = (spot: (typeof SPOTS)[0]) => {
-    showToast(`Booking "${spot.title}" — we'll confirm shortly!`, "success", "🎫");
+    openBookingEnquiry({ destination: spot.location, message: `I am interested in ${spot.title}. Please share itinerary and pricing details.` });
   };
 
   const handleSpotClick = (spot: (typeof SPOTS)[0]) => {
-    showToast(`Exploring ${spot.title} in ${spot.location}`, "info", spot.emoji);
+    openBookingEnquiry({ destination: spot.location, message: `I would like to know more about ${spot.title}.` });
   };
 
   return (
@@ -131,9 +130,7 @@ export default function PopularSpots() {
         </Reveal>
 
         <MagneticButton
-          onClick={() =>
-            showToast("Loading the full spots collection…", "info", "🗺️")
-          }
+          onClick={() => document.getElementById("popular-spots")?.scrollIntoView({ behavior: "smooth" })}
           className="shrink-0 border border-border-subtle px-5 py-2.5 text-xs font-semibold md:px-6 md:py-3 md:text-sm"
         >
           View All Spots

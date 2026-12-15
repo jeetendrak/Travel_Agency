@@ -7,6 +7,7 @@ import { Chip } from "@/components/ui/pill";
 import MagneticButton from "@/components/ui/magnetic-button";
 import { useToast } from "@/components/ui/toast";
 import clsx from "clsx";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const RESIDENCE_TABS = ["All Residences", "Hotel", "Apartment", "Villa"];
 const FILTER_CHIPS = ["House", "Hotel", "Residential", "Apartment"];
@@ -23,7 +24,7 @@ export default function SearchWidget({
   const [location, setLocation] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState("");
+  const [guests, setGuests] = useState("1");
   const { showToast } = useToast();
 
   const x = useMotionValue(0);
@@ -99,11 +100,22 @@ export default function SearchWidget({
       showToast("Please enter a destination to search!", "warning", "📍");
       return;
     }
-    showToast(
-      `Searching ${RESIDENCE_TABS[activeTab]} in ${location}…`,
-      "success",
-      "🔍"
-    );
+    if (Number(guests) < 1 || Number(guests) > 30) {
+      showToast("Please enter between 1 and 30 participants.", "warning", "👥");
+      return;
+    }
+    if (checkIn && checkOut && new Date(checkOut) <= new Date(checkIn)) {
+      showToast("Check-out must be after check-in.", "warning", "📅");
+      return;
+    }
+    openBookingEnquiry({
+      destination: location.trim(),
+      checkIn,
+      checkOut,
+      guests: guests || "1",
+      accommodation: activeTab === 0 ? FILTER_CHIPS[activeChip] : RESIDENCE_TABS[activeTab],
+      message: "I would like to enquire about accommodation options matching my search.",
+    });
   };
 
   return (
@@ -150,6 +162,7 @@ export default function SearchWidget({
             type="date"
             value={checkIn}
             onChange={setCheckIn}
+            min={new Date().toISOString().slice(0, 10)}
           />
           <Field
             label="Check Out"
@@ -157,10 +170,12 @@ export default function SearchWidget({
             type="date"
             value={checkOut}
             onChange={setCheckOut}
+            min={checkIn || new Date().toISOString().slice(0, 10)}
           />
           <Field
             label="Participants"
             placeholder="Add guests"
+            type="number"
             value={guests}
             onChange={setGuests}
           />
@@ -207,18 +222,22 @@ function Field({
   type = "text",
   value,
   onChange,
+  min,
 }: {
   label: string;
   placeholder: string;
   type?: string;
   value: string;
   onChange: (v: string) => void;
+  min?: string;
 }) {
   return (
     <div className="flex flex-col gap-1.5">
       <label className="text-xs font-medium text-text-muted">{label}</label>
       <input
         type={type}
+        min={type === "number" ? "1" : min}
+        max={type === "number" ? "30" : undefined}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}

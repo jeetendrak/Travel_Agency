@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ORRAVELLE
 
-## Getting Started
+Premium travel concierge website built with Next.js 14, React 18 and Tailwind CSS.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Booking enquiry email
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Booking enquiries and newsletter subscription requests are sent through the Resend API from the server-side route:
 
-## Learn More
+- `app/api/enquiries/route.ts`
 
-To learn more about Next.js, take a look at the following resources:
+Configure these environment variables in Vercel (**Settings → Environment Variables**) and in a local `.env.local` file when testing locally:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Resend API key (keep private) | Required |
+| `ORRAVELLE_ENQUIRY_EMAIL` | Inbox receiving enquiries | `info@eisora.in` |
+| `ORRAVELLE_FROM_EMAIL` | Verified sender identity | `ORRAVELLE Bookings <bookings@eisora.in>` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The recipient can be changed later by updating `ORRAVELLE_ENQUIRY_EMAIL` in Vercel; no code change is needed.
 
-## Deploy on Vercel
+Never commit `.env.local` or a real API key. `.env.example` contains placeholders only.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Enquiry behaviour
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The property search form collects the selected destination, dates, guest count and accommodation preference, then opens the booking enquiry form. It does not claim to check live hotel inventory or confirm reservations. A booking is only a request for the ORRAVELLE team to follow up.
+
+The newsletter form currently emails a subscription notification to the configured enquiry inbox. It is not connected to a mailing-list provider or subscriber database yet.
+
+## Deploy
+
+Push changes to the connected GitHub branch. Vercel will build and deploy the Next.js application. After changing environment variables, redeploy so the new values are available to the running deployment.

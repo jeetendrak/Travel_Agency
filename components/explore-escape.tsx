@@ -6,7 +6,7 @@ import { Playfair_Display } from "next/font/google";
 import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import TiltCard from "@/components/ui/tilt-card";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -79,7 +79,6 @@ function ArrowCircle({ tone }: { tone: "gold" | "white" }) {
 }
 
 export default function ExploreEscape() {
-  const { showToast } = useToast();
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -109,7 +108,7 @@ export default function ExploreEscape() {
   }, []);
 
   const handleCardClick = (card: (typeof CARDS)[0]) => {
-    showToast(card.toast, "info", EMOJI[card.key]);
+    openBookingEnquiry({ destination: card.title.replace(/\\n/g, " "), message: `I am interested in ${card.title.replace(/\\n/g, " ").toLowerCase()}. Please suggest suitable trips.` });
   };
 
   return (

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap-config";
 import MagneticButton from "@/components/ui/magnetic-button";
-import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const NAV_LINKS = ["Home", "About Us", "Services", "Pricing", "Contact Us"];
 
@@ -22,7 +22,6 @@ export default function Navbar() {
   const linksRef = useRef<(HTMLButtonElement | null)[]>([]);
   const ctaRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { showToast } = useToast();
 
   useEffect(() => {
     const nav = navRef.current;
@@ -86,12 +85,12 @@ export default function Navbar() {
 
   const handleLogin = () => {
     setMenuOpen(false);
-    showToast("Login coming soon — stay tuned!", "info", "🔑");
+    openBookingEnquiry({ message: "Please contact me about an existing ORRAVELLE booking." });
   };
 
   const handleSignup = () => {
     setMenuOpen(false);
-    showToast("Sign up is on the way! We'll notify you.", "success", "✨");
+    openBookingEnquiry({ message: "I would like to plan a trip with ORRAVELLE." });
   };
 
   // Always dark text — navbar stays transparent but readable over light hero
@@ -144,13 +143,13 @@ export default function Navbar() {
           onClick={handleLogin}
           className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${textColor} ${loginHover}`}
         >
-          Log in
+          Enquire
         </button>
         <MagneticButton
           onClick={handleSignup}
           className="bg-accent-green px-6 py-2.5 text-sm font-semibold text-text-primary"
         >
-          Sign Up
+          Plan a Trip
         </MagneticButton>
       </div>
 
@@ -188,13 +187,13 @@ export default function Navbar() {
               onClick={handleLogin}
               className="w-full rounded-full border border-border-subtle px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:bg-black/5"
             >
-              Log in
+              Enquire
             </button>
             <button
               onClick={handleSignup}
               className="w-full rounded-full bg-accent-green px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:brightness-110"
             >
-              Sign Up
+              Plan a Trip
             </button>
           </div>
         </div>

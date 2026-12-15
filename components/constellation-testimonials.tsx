@@ -36,7 +36,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 2,
     name: "Rohan Desai",
-    role: "Verified Traveler · Tokyo",
+    role: "City Escape · Tokyo",
     quote:
       "Every detail was planned so well I never once opened Google Maps in Tokyo.",
     photo: "/review/355ed0f15a82c42abe7e51bba1d34606.jpg",
@@ -108,7 +108,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 8,
     name: "Meera Joshi",
-    role: "Weekend Getaway · Dhaka",
+    role: "Weekend Getaway · India",
     quote:
       "Even a short weekend trip felt curated and effortless from start to finish.",
     photo: "/review/e293a27e36a2757509b589c23943616c.jpg",

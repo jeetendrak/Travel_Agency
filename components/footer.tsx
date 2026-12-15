@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useToast } from "@/components/ui/toast";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const LINK_COLUMNS = [
   {
@@ -75,28 +76,56 @@ const SOCIALS = [
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [subscribing, setSubscribing] = useState(false);
   const { showToast } = useToast();
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !email.includes("@")) {
+    if (!email.trim() || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       showToast("Please enter a valid email address.", "warning", "✉️");
       return;
     }
-    showToast(`Subscribed! We'll send updates to ${email}`, "success", "🎉");
-    setEmail("");
+    setSubscribing(true);
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "newsletter", email }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Subscription failed.");
+      showToast("Your subscription request has been sent to our team.", "success", "🎉");
+      setEmail("");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Please try again later.", "warning", "✉️");
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   const handleLinkClick = (link: string) => {
-    showToast(`Opening "${link}" page…`, "info", "→");
+    const sectionByLink: Record<string, string> = {
+      "About Us": "why-choose",
+      "Contact": "footer",
+      "Help Center": "lets-drive",
+      "FAQs": "lets-drive",
+    };
+    const section = sectionByLink[link];
+    if (section) {
+      document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const subject = encodeURIComponent(`ORRAVELLE ${link} enquiry`);
+    window.location.href = `mailto:info@eisora.in?subject=${subject}`;
   };
 
   const handleSocialClick = (social: { name: string; emoji: string }) => {
-    showToast(`Opening ${social.name} profile…`, "info", social.emoji);
+    const subject = encodeURIComponent(`ORRAVELLE enquiry via ${social.name}`);
+    window.location.href = `mailto:info@eisora.in?subject=${subject}`;
   };
 
   const handleDestinationClick = (dest: string) => {
-    showToast(`Exploring trips to ${dest}…`, "info", "✈️");
+    openBookingEnquiry({ destination: dest, message: `I am interested in travelling to ${dest}. Please share itinerary options.` });
   };
 
   return (
@@ -177,13 +206,16 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
+                required
+                aria-label="Email address for newsletter"
                 className="w-full bg-transparent px-3 text-sm font-bold text-text-primary outline-none placeholder:font-bold placeholder:text-text-primary/50"
               />
               <button
                 type="submit"
+                disabled={subscribing}
                 className="shrink-0 rounded-full bg-accent-green px-3 py-2 text-xs font-semibold text-text-primary transition-transform hover:scale-[1.03] active:scale-[0.97] md:px-4"
               >
-                Subscribe
+                {subscribing ? "Sending…" : "Subscribe"}
               </button>
             </form>
           </div>

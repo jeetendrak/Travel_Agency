@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScrollProvider from "@/lib/lenis-provider";
 import { ToastProvider } from "@/components/ui/toast";
 import Preloader from "@/components/preloader";
+import BookingEnquiryModal from "@/components/booking-enquiry-modal";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -34,6 +35,7 @@ export default function RootLayout({
         className={`${syne.variable} ${spaceGrotesk.variable} font-body antialiased bg-bg-primary text-text-primary`}
       >
         <ToastProvider>
+          <BookingEnquiryModal />
           <Preloader>
             <SmoothScrollProvider>{children}</SmoothScrollProvider>
           </Preloader>

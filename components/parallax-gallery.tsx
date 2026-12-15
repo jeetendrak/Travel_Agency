@@ -4,6 +4,7 @@ import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap-config";
+import { openBookingEnquiry } from "@/components/booking-enquiry-modal";
 
 const IMAGES = [
   "/travel-images/22f55cc3f9c4f438dcaff5873166bc37.jpg",
@@ -118,10 +119,12 @@ export default function ParallaxGallery() {
           Book your travel destination right away
         </p>
         <button
-          onClick={() => {
-            const el = document.getElementById("footer");
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
+          type="button"
+          onClick={() =>
+            openBookingEnquiry({
+              message: "I would like to book a travel destination. Please help me plan my journey.",
+            })
+          }
           className="rounded-full bg-accent-green px-8 py-3 text-sm font-semibold text-text-primary transition-all duration-200 hover:brightness-110 active:scale-95"
         >
           Book Now

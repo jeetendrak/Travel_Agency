@@ -51,13 +51,6 @@ const CARDS = [
   },
 ];
 
-const EMOJI: Record<string, string> = {
-  coastal: "🌊",
-  water: "🤿",
-  cultural: "🏛️",
-  mountain: "🏔️",
-};
-
 function ArrowCircle({ tone }: { tone: "gold" | "white" }) {
   const color = tone === "gold" ? GOLD : "#FFFFFF";
   return (
